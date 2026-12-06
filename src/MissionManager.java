@@ -3,10 +3,10 @@ public class MissionManager
     Node<Mission> ActiveMission;
     LinkedList<Mission> missions;
 
-    void check_mission_progress(Inventory inventory)
+    /*void check_mission_progress(Inventory inventory)
     {
         if
-    }
+    }*/
     public void next_mission(   )
     {
         if(ActiveMission.is_tail())
