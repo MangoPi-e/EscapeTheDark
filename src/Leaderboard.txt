@@ -1,1 +1,2 @@
-|  1  |     Gregor      |  25  | 5 |
+| Rank |      Name       | Sanity | Sanity lost |
+|  1   |     Gregor      |   25   |      5      |
