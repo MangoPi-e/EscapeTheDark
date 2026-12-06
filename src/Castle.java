@@ -31,7 +31,6 @@ public class Castle
 class Room
 {
     private String name;
-
     private SearchArea[] searchAreas;
     private LinkedList<Connection> connections;
 

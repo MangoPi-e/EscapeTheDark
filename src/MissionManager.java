@@ -3,15 +3,31 @@ public class MissionManager
     Node<Mission> ActiveMission;
     LinkedList<Mission> missions;
 
-    /*void check_mission_progress(Inventory inventory)
+    void check_mission_progress(Player player)
     {
-        if
-    }*/
-    public void next_mission(   )
+        Inventory inv = player.getInventory();
+        if(ActiveMission.value.getType().equals("REACH"))
+        {
+            if(player.getCurrentRoom().getName() == ActiveMission.value.getTarget())
+            {
+                next_mission(inv);
+            }
+        }
+        else
+        {
+            if(inv.contains(ActiveMission.value.getTarget()))
+            {
+                inv.remove(ActiveMission.value.getTarget());
+                next_mission(inv);
+            }
+        }
+    }
+    public void next_mission(Inventory inventory)
     {
         if(ActiveMission.is_tail())
         {
             System.out.println("Congrats you've finished the game!!");
+
         }
         else
         {
