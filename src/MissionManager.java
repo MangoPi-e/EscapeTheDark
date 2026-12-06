@@ -3,6 +3,12 @@ public class MissionManager
     Node<Mission> ActiveMission;
     LinkedList<Mission> missions;
 
+    MissionManager(Node<Mission> activeMission, LinkedList<Mission> missions)
+    {
+        this.ActiveMission = activeMission;
+        this.missions = missions;
+    }
+
     void check_mission_progress(Player player)
     {
         Inventory inv = player.getInventory();
@@ -27,7 +33,7 @@ public class MissionManager
         if(ActiveMission.is_tail())
         {
             System.out.println("Congrats you've finished the game!!");
-
+            GameManager.EndSession();
         }
         else
         {
