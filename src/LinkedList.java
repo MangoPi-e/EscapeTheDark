@@ -13,6 +13,20 @@ public class LinkedList<T>
         Head = tmp;
         size++;
     }
+
+    public void addLast(T item)
+    {
+        Node<T> tmp = Head;
+        if(Head==null){Head = new Node<T>(item);return;}
+        while(true)
+        {
+            if(tmp.next == null)
+            {
+                tmp.next = new Node<T>(item);
+                break;
+            }
+        }
+    }
 }
 
 class Node<T>
