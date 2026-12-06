@@ -3,7 +3,6 @@ public class Castle
     private Room entrance;
     private Room exit;
     private int roomCount;
-    private Mission[] missions;
 
     public Castle(Room entrance, Room exit, int roomCount)
     {
@@ -83,6 +82,7 @@ class Room
     {
         return connections;
     }
+
 
     public void setSearchArea(int index, SearchArea searchArea)
     {

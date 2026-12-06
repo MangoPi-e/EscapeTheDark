@@ -2,7 +2,7 @@ public class Queue<T>
 {
     QNode<T> Front;
     QNode<T> Rear;
-    int size;
+    private int size;
 
     Queue()
     {
@@ -10,6 +10,9 @@ public class Queue<T>
         Rear = null;
         size=0;
     }
+
+    public boolean is_empty(){return size == 0;}
+    public int getSize(){return size;}
 
     public void add(QNode<T> New)
     {
@@ -29,6 +32,7 @@ public class Queue<T>
 
     public QNode<T> pop()
     {
+        if(is_empty()){return null;}
         QNode<T> tmp = Front;
         size--;
         if(size == 0)
