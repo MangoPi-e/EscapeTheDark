@@ -72,6 +72,7 @@ class Inventory
     {
         // First index: letter
         // Second index: number
+
     }
 
     private int getLetterIndex(String itemId)

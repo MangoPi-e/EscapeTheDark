@@ -10,7 +10,7 @@ public class GameManager
         {
             Loader loader = new Loader();
 
-            loader.loadCastle("Castle.txt");
+            loader.loadCastle("src/Castle.txt");
 
             Castle castle = buildCastle(loader);
 
