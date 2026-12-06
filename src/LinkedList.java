@@ -17,14 +17,16 @@ public class LinkedList<T>
     public void addLast(T item)
     {
         Node<T> tmp = Head;
-        if(Head==null){Head = new Node<T>(item);return;}
+        if(Head==null){Head = new Node<T>(item);size++;return;}
         while(true)
         {
             if(tmp.next == null)
             {
                 tmp.next = new Node<T>(item);
+                size++;
                 break;
             }
+            tmp = tmp.next;
         }
     }
 }

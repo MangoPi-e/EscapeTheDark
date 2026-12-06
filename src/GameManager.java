@@ -20,7 +20,7 @@ public class GameManager
 
             String playerName = input.nextLine();
 
-            Player player = new Player(playerName, castle.getEntrance());
+            Player player = createPlayer(loader, castle);
 
             player.increase_sanity(loader.getInitialSanity());
 
@@ -140,9 +140,15 @@ public class GameManager
 
     private static Player createPlayer(Loader loader, Castle castle)
     {
-        System.out.print("Enter player name: ");
-
-        String name = input.nextLine();
+        String name;
+        while(true)
+        {
+            System.out.print("Enter player name: ");
+            name = input.nextLine();
+            String reason = validateName(name);
+            if(reason == ""){break;}
+            System.out.println("Invalid Name : " + reason);
+        }
 
         Player player = new Player(name, castle.getEntrance());
 
@@ -169,5 +175,16 @@ public class GameManager
         System.out.println("Starting game for " + player.getName());
 
         System.out.println("Current location: " + player.getCurrentRoom().getName());
+    }
+
+    private static String validateName(String name)
+    {
+        if(name.length() > 10){return "name shouldn't be longer than 10 letters";}
+        return "";
+    }
+
+    public static void EndSession()
+    {
+
     }
 }
