@@ -83,6 +83,14 @@ class Room
         return connections;
     }
 
+    public SearchArea getSearchArea(int index)
+    {
+        if (index < 0 || index > 9)
+        {
+            throw new IllegalArgumentException("Search area index must be from 0 to 9.");
+        }
+        return searchAreas[index];
+    }
 
     public void setSearchArea(int index, SearchArea searchArea)
     {
