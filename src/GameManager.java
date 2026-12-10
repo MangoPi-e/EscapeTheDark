@@ -16,13 +16,7 @@ public class GameManager
 
             MissionManager missions = buildMissionManager(loader);
 
-            System.out.print("Enter player name: ");
-
-            String playerName = input.nextLine();
-
             Player player = createPlayer(loader, castle);
-
-            player.increase_sanity(loader.getInitialSanity());
 
             System.out.println("Castle loaded successfully.");
 
@@ -146,11 +140,11 @@ public class GameManager
             System.out.print("Enter player name: ");
             name = input.nextLine();
             String reason = validateName(name);
-            if(reason == ""){break;}
+            if(reason.equals("")){break;}
             System.out.println("Invalid Name : " + reason);
         }
 
-        Player player = new Player(name, castle.getEntrance());
+        Player player = new Player(name, castle.getEntrance(), loader.getLetterCount(), loader.getNumberCount());
 
         player.increase_sanity(loader.getInitialSanity());
 
