@@ -164,17 +164,186 @@ public class GameManager
         return null;
     }
 
-    private static void runGame(Player player, Castle castle, MissionManager missions)
+    private static void runGame(
+            Player player,
+            Castle castle,
+            MissionManager missions
+    )
     {
-        System.out.println("Starting game for " + player.getName());
+        boolean running = true;
 
-        System.out.println("Current location: " + player.getCurrentRoom().getName());
+        System.out.println("Starting game for " + player.getName());
+        System.out.println(
+                "Current location: "
+                        + player.getCurrentRoom().getName()
+        );
+
+        printCommands();
+
+        while (running)
+        {
+            System.out.print("> ");
+            String command = input.nextLine().trim();
+
+            if (command.equalsIgnoreCase("help"))
+            {
+                printCommands();
+            }
+            else if (command.equalsIgnoreCase("inventory"))
+            {
+                player.getInventory().display();
+            }
+            else if (command.equalsIgnoreCase("look"))
+            {
+                System.out.println(
+                        "You are in "
+                                + player.getCurrentRoom().getName()
+                );
+            }
+            else if (command.equalsIgnoreCase("quit"))
+            {
+                running = false;
+            }
+            else if (command.startsWith("move "))
+            {
+                String destination =
+                        command.substring(5).trim();
+
+                movePlayer(
+                        player,
+                        destination,
+                        missions
+                );
+            }
+            else if (command.startsWith("search "))
+            {
+                String indexText =
+                        command.substring(7).trim();
+
+                try
+                {
+                    int index = Integer.parseInt(indexText);
+
+                    Item item = player.getCurrentRoom()
+                            .checkSearchArea(index, player);
+
+                    if (item == null)
+                    {
+                        System.out.println(
+                                "This search area is empty."
+                        );
+                    }
+                    else
+                    {
+                        System.out.println(
+                                "You found "
+                                        + item.getName()
+                        );
+
+                        missions.check_mission_progress(player);
+                    }
+                }
+                catch (NumberFormatException e)
+                {
+                    System.out.println(
+                            "Search area must be a number."
+                    );
+                }
+                catch (IllegalArgumentException e)
+                {
+                    System.out.println(e.getMessage());
+                }
+            }
+            else
+            {
+                System.out.println(
+                        "Unknown command. Type help."
+                );
+            }
+
+            if (player.getCurrentRoom() == castle.getExit())
+            {
+                System.out.println(
+                        "You reached the exit."
+                );
+
+                running = false;
+            }
+        }
+
+        System.out.println("Game ended.");
+    }
+    private static void movePlayer(
+            Player player,
+            String destinationName,
+            MissionManager missions
+    )
+    {
+        Room currentRoom = player.getCurrentRoom();
+
+        Connection connection =
+                currentRoom.findConnection(destinationName);
+
+        if (connection == null)
+        {
+            System.out.println(
+                    "There is no connection to "
+                            + destinationName
+            );
+            return;
+        }
+
+        if (connection.isLocked())
+        {
+            String requiredItem =
+                    connection.getRequiredItemId();
+
+            if (!player.getInventory().contains(requiredItem))
+            {
+                System.out.println(
+                        "This connection is locked. "
+                                + "Required item: "
+                                + requiredItem
+                );
+                return;
+            }
+
+            connection.unlock();
+
+            System.out.println(
+                    "You used "
+                            + player.getInventory().getName(requiredItem)
+                            + " to unlock the connection."
+            );
+        }
+
+        Room nextRoom =
+                connection.getOtherRoom(currentRoom);
+
+        player.setCurrentRoom(nextRoom);
+
+        System.out.println(
+                "You moved to "
+                        + nextRoom.getName()
+        );
+
+        missions.check_mission_progress(player);
     }
 
     private static String validateName(String name)
     {
         if(name.length() > 10){return "name shouldn't be longer than 10 letters";}
         return "";
+    }
+    private static void printCommands()
+    {
+        System.out.println("Commands:");
+        System.out.println("  move <room name>");
+        System.out.println("  search <area number>");
+        System.out.println("  inventory");
+        System.out.println("  look");
+        System.out.println("  help");
+        System.out.println("  quit");
     }
 
     public static void EndSession()

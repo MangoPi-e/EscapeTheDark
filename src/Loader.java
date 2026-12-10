@@ -12,7 +12,7 @@ public class Loader
     private String entranceName;
     private String exitName;
     private int initialSanity;
-    private int letterCount;
+    private int numberCount;
 
     private Leaderboard leaderboard;
 
@@ -28,6 +28,7 @@ public class Loader
         entranceName = null;
         exitName = null;
         initialSanity = -1;
+        numberCount = 0;
 
         leaderboard = new Leaderboard();
     }
@@ -127,13 +128,8 @@ public class Loader
 
                 itemRecords.add(
                         new QNode<ItemRecord>(
-                                new ItemRecord(
-                                        data[1],
-                                        data[2],
-                                        data[3]
-                                )
-                        )
-                );
+                                new ItemRecord(data[1],data[2],data[3])));
+                updateInventorySize(data[1]);
                 break;
 
             case "MISSION":
@@ -183,6 +179,56 @@ public class Loader
                         "Unknown castle command: " + data[0]
                 );
         }
+    }
+
+    private void updateInventorySize(String itemId)
+            throws InvalidFileException
+    {
+        if (itemId == null || itemId.length() < 2)
+        {
+            throw new InvalidFileException(
+                    "Invalid item ID: " + itemId
+            );
+        }
+
+        char letter = Character.toUpperCase(itemId.charAt(0));
+
+        if (letter < 'A' || letter > 'Z')
+        {
+            throw new InvalidFileException(
+                    "Item ID must start with a letter: " + itemId
+            );
+        }
+
+        int number;
+
+        try
+        {
+            number = Integer.parseInt(itemId.substring(1));
+        }
+        catch (NumberFormatException e)
+        {
+            throw new InvalidFileException(
+                    "Invalid item number: " + itemId
+            );
+        }
+
+        if (number < 0)
+        {
+            throw new InvalidFileException(
+                    "Item number cannot be negative: " + itemId
+            );
+        }
+
+        if (number + 1 > numberCount)
+        {
+            numberCount = number + 1;
+        }
+    }
+
+    public int getNumberCount()
+    {
+        return numberCount;
     }
 
     private void validateCastleData()

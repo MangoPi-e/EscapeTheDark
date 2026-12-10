@@ -107,7 +107,28 @@ class Room
         {
             throw new IllegalArgumentException("Search area index must be from 0 to 9.");
         }
-        return searchAreas[index].takeItem();
+
+        if (player == null)
+        {
+            throw new IllegalArgumentException("Player cannot be null.");
+        }
+
+        Item item = searchAreas[index].takeItem();
+
+        if (item == null)
+        {
+            return null;
+        }
+
+        player.getInventory().add(
+                item.getId(),
+                item.getName()
+        );
+
+        item.setCurrentRoom(null);
+        item.setInInventory(true);
+
+        return item;
     }
 }
 

@@ -16,7 +16,7 @@ public class MissionManager
         {
             if(player.getCurrentRoom().getName() == ActiveMission.value.getTarget())
             {
-                next_mission(inv);
+                next_mission();
             }
         }
         else
@@ -24,22 +24,37 @@ public class MissionManager
             if(inv.contains(ActiveMission.value.getTarget()))
             {
                 inv.remove(ActiveMission.value.getTarget());
-                next_mission(inv);
+                next_mission();
             }
         }
     }
-    public void next_mission(Inventory inventory)
+
+    public void next_mission()
     {
-        if(ActiveMission.is_tail())
+        if (ActiveMission == null)
         {
-            System.out.println("Congrats you've finished the game!!");
+            return;
+        }
+
+        System.out.println(
+                "Mission completed: "
+                        + ActiveMission.value.getType()
+                        + " "
+                        + ActiveMission.value.getTarget()
+        );
+
+        if (ActiveMission.is_tail())
+        {
+            System.out.println("Congrats, you've finished the game!");
+
+            ActiveMission = null;
             GameManager.EndSession();
         }
         else
         {
-            System.out.println("Mission : " + ActiveMission.value.getType() + " " + " | Completed");
-            ActiveMission=ActiveMission.next;
-            System.out.println("New mission : " + ActiveMission.value.getType() + " ");
+            ActiveMission = ActiveMission.next;
+
+            System.out.println("New mission: " + ActiveMission.value.getType() + " " + ActiveMission.value.getTarget());
         }
     }
 }
