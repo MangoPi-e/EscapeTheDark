@@ -8,6 +8,10 @@ public class MissionManager
         this.ActiveMission = activeMission;
         this.missions = missions;
     }
+    public boolean isComplete()
+    {
+        return ActiveMission == null;
+    }
 
     void check_mission_progress(Player player)
     {

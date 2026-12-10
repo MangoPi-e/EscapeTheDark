@@ -112,6 +112,7 @@ class Room
         {
             throw new IllegalArgumentException("Player cannot be null.");
         }
+        player.decrease_sanity(searchAreas[index].getCost());
 
         Item item = searchAreas[index].takeItem();
 

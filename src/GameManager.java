@@ -11,6 +11,7 @@ public class GameManager
             Loader loader = new Loader();
 
             loader.loadCastle("src/Castle.txt");
+            loader.loadLeaderboard("src/Leaderboard.txt");
 
             Castle castle = buildCastle(loader);
 
@@ -253,6 +254,11 @@ public class GameManager
                 {
                     System.out.println(e.getMessage());
                 }
+                if (!player.isSane())
+                {
+                    System.out.println("Your sanity reached zero. " + "You lost the game.");
+                    running = false;
+                }
             }
             else
             {
@@ -263,33 +269,33 @@ public class GameManager
 
             if (player.getCurrentRoom() == castle.getExit())
             {
-                System.out.println(
-                        "You reached the exit."
-                );
+                if (missions.isComplete())
+                {
+                    System.out.println(
+                            "You reached the exit and escaped the castle!"
+                    );
 
-                running = false;
+                    running = false;
+                }
+                else
+                {
+                    System.out.println(
+                            "The exit is here, but your missions " + "are not complete, YOU CAN'T ESCAPE, NOT YET.");
+                }
             }
         }
 
         System.out.println("Game ended.");
     }
-    private static void movePlayer(
-            Player player,
-            String destinationName,
-            MissionManager missions
-    )
+    private static void movePlayer(Player player,String destinationName,MissionManager missions)
     {
         Room currentRoom = player.getCurrentRoom();
 
-        Connection connection =
-                currentRoom.findConnection(destinationName);
+        Connection connection =currentRoom.findConnection(destinationName);
 
         if (connection == null)
         {
-            System.out.println(
-                    "There is no connection to "
-                            + destinationName
-            );
+            System.out.println("There is no connection to " + destinationName);
             return;
         }
 
@@ -300,21 +306,13 @@ public class GameManager
 
             if (!player.getInventory().contains(requiredItem))
             {
-                System.out.println(
-                        "This connection is locked. "
-                                + "Required item: "
-                                + requiredItem
-                );
+                System.out.println(  "This connection is locked. "   + "Required item: " + requiredItem);
                 return;
             }
 
             connection.unlock();
 
-            System.out.println(
-                    "You used "
-                            + player.getInventory().getName(requiredItem)
-                            + " to unlock the connection."
-            );
+            System.out.println("You used "+ player.getInventory().getName(requiredItem)+ " to unlock the connection." );
         }
 
         Room nextRoom =
@@ -322,10 +320,7 @@ public class GameManager
 
         player.setCurrentRoom(nextRoom);
 
-        System.out.println(
-                "You moved to "
-                        + nextRoom.getName()
-        );
+        System.out.println( "You moved to "+ nextRoom.getName() );
 
         missions.check_mission_progress(player);
     }

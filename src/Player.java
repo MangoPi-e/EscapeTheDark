@@ -23,6 +23,14 @@
     public void decrease_sanity(int amount)
     {
         Sanity-=amount;
+        if (Sanity < 0)
+        {
+            Sanity = 0;
+        }
+    }
+    public boolean isSane()
+    {
+        return Sanity > 0;
     }
 
 

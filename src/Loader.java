@@ -320,15 +320,32 @@ public class Loader
         }
     }
 
-    private void readLeaderboardLine(String line)
-            throws InvalidFileException
+    private void readLeaderboardLine(String line) throws InvalidFileException
     {
-        /*
-         * -1 preserves empty cells.
-         * No trim() is applied to the cells.
-         */
-        String[] cells =
-                line.split("\\|", -1);
+        if (line.startsWith("|"))
+        {
+            line = line.substring(1);
+        }
+
+        if (line.endsWith("|"))
+        {
+            line = line.substring(0, line.length() - 1);
+        }
+
+        String[] cells = line.split("\\|", -1);
+
+        if (cells[0].trim().equalsIgnoreCase("Rank"))
+        {
+            return;
+        }
+
+        if (cells.length != 4)
+        {
+            throw new InvalidFileException(
+                    "Leaderboard line must contain four cells: "
+                            + line
+            );
+        }
 
         if (cells.length != 4)
         {
