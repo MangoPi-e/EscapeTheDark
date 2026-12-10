@@ -5,14 +5,11 @@
     private Inventory inventory;
     private int Sanity;
 
-    public Player(String name,
-                  Room startingRoom,
-                  int letterCount,
-                  int numberCount)
+    public Player(String name, Room startingRoom, int numberCount)
     {
         this.name = name;
         this.currentRoom = startingRoom;
-        this.inventory = new Inventory(letterCount, numberCount);
+        this.inventory = new Inventory(numberCount);
     }
 
     public int getSanity() {
@@ -69,13 +66,14 @@ class InventoryEntry
 
 class Inventory
 {
+    private static final int LETTER_COUNT = 26;
     private InventoryEntry[][] items;
 
-    public Inventory(int letterCount, int numberCount)
+    public Inventory(int numberCount)
     {
-        items = new InventoryEntry[letterCount][numberCount];
+        items = new InventoryEntry[LETTER_COUNT][numberCount];
 
-        for (int i = 0; i < letterCount; i++)
+        for (int i = 0; i < LETTER_COUNT; i++)
         {
             for (int j = 0; j < numberCount; j++)
             {

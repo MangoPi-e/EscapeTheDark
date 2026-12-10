@@ -12,6 +12,7 @@ public class Loader
     private String entranceName;
     private String exitName;
     private int initialSanity;
+    private int letterCount;
 
     private Leaderboard leaderboard;
 

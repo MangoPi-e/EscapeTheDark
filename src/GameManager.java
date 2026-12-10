@@ -144,7 +144,7 @@ public class GameManager
             System.out.println("Invalid Name : " + reason);
         }
 
-        Player player = new Player(name, castle.getEntrance(), loader.getLetterCount(), loader.getNumberCount());
+        Player player = new Player(name, castle.getEntrance(), loader.getNumberCount());
 
         player.increase_sanity(loader.getInitialSanity());
 
