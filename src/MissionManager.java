@@ -13,6 +13,18 @@ public class MissionManager
         return ActiveMission == null;
     }
 
+    public String getActiveMissionDescription()
+    {
+        if (ActiveMission == null)
+        {
+            return "All missions completed.";
+        }
+
+        return ActiveMission.value.getType()
+                + " "
+                + ActiveMission.value.getTarget();
+    }
+
     void check_mission_progress(Player player)
     {
         if (ActiveMission == null)

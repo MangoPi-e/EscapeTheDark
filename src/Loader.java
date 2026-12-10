@@ -1,6 +1,8 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 
 public class Loader
 {
@@ -31,6 +33,62 @@ public class Loader
         numberCount = 0;
 
         leaderboard = new Leaderboard();
+    }
+    /*
+     * ==================Saving==========================
+     */
+    public void saveLeaderboard(String filePath)
+            throws InvalidFileException
+    {
+        try
+        {
+            BufferedWriter writer =
+                    new BufferedWriter(
+                            new FileWriter(filePath)
+                    );
+
+            writer.write(
+                    "| Rank | PlayerName | Sanity lost | Sanity left |"
+            );
+            writer.newLine();
+
+            LeaderboardNode current =
+                    leaderboard.getHead();
+
+            int rank = 1;
+
+            while (current != null)
+            {
+                PlayerRecord record =
+                        current.getRecord();
+
+                writer.write(
+                        "| "
+                                + rank
+                                + " | "
+                                + record.getPlayerName()
+                                + " | "
+                                + record.getSanityLost()
+                                + " | "
+                                + record.getSanityLeft()
+                                + " |"
+                );
+
+                writer.newLine();
+
+                current = current.getNext();
+                rank++;
+            }
+
+            writer.close();
+        }
+        catch (IOException e)
+        {
+            throw new InvalidFileException(
+                    "Could not save leaderboard file: "
+                            + filePath
+            );
+        }
     }
 
     /*

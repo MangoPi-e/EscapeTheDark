@@ -21,13 +21,35 @@ public class GameManager
 
             System.out.println("Castle loaded successfully.");
 
-            runGame(player, castle, missions);
+            runGame(
+                    player,
+                    castle,
+                    missions,
+                    loader.getLeaderboard()
+            );
+
+            int sanityLost =
+                    loader.getInitialSanity()
+                            - player.getSanity();
+
+            PlayerRecord result = new PlayerRecord(
+                    player.getName(),
+                    sanityLost,
+                    player.getSanity()
+            );
+
+            loader.getLeaderboard().insert(result);//insert new result
+            loader.saveLeaderboard("src/Leaderboard.txt");//save
+            System.out.println("Updated leaderboard:");
+            loader.getLeaderboard().display();
+
         }
         catch (InvalidFileException e)
         {
             System.out.println("Loading failed: " + e.getMessage());
         }
     }
+
 
     private static Castle buildCastle(Loader loader)
             throws InvalidFileException
@@ -168,8 +190,7 @@ public class GameManager
     private static void runGame(
             Player player,
             Castle castle,
-            MissionManager missions
-    )
+            MissionManager missions, Leaderboard leaderboard)
     {
         boolean running = true;
 
@@ -196,14 +217,22 @@ public class GameManager
             }
             else if (command.equalsIgnoreCase("look"))
             {
-                System.out.println(
-                        "You are in "
-                                + player.getCurrentRoom().getName()
-                );
+                displayRoom(player.getCurrentRoom());
+            }
+            else if (command.equalsIgnoreCase("leaderboard"))
+            {
+                leaderboard.display();
             }
             else if (command.equalsIgnoreCase("quit"))
             {
                 running = false;
+            }
+            else if (command.equalsIgnoreCase("mission"))
+            {
+                System.out.println(
+                        "Current mission: "
+                                + missions.getActiveMissionDescription()
+                );
             }
             else if (command.startsWith("move "))
             {
@@ -287,6 +316,61 @@ public class GameManager
 
         System.out.println("Game ended.");
     }
+
+    private static void displayRoom(Room room)
+    {
+        System.out.println(
+                "Current room: " + room.getName()
+        );
+
+        System.out.println("Connections:");
+
+        Node<Connection> connectionNode =
+                room.getConnections().getHead();
+
+        while (connectionNode != null)
+        {
+            Connection connection = connectionNode.value;
+            Room otherRoom = connection.getOtherRoom(room);
+
+            if (connection.isLocked())
+            {
+                System.out.println(
+                        "- " + otherRoom.getName()
+                                + " [Locked: "
+                                + connection.getRequiredItemId()
+                                + "]"
+                );
+            }
+            else
+            {
+                System.out.println(
+                        "- " + otherRoom.getName()
+                                + " [Unlocked]"
+                );
+            }
+
+            connectionNode = connectionNode.next;
+        }
+
+        System.out.println("Search areas:");
+
+        for (int i = 0; i < 10; i++)
+        {
+            SearchArea area = room.getSearchArea(i);
+
+            String status = area.containsItem()
+                    ? "Contains something"
+                    : "Empty";
+
+            System.out.println(
+                    "- Area " + i
+                            + ": " + area.getName()
+                            + " [" + status + "]"
+            );
+        }
+    }
+
     private static void movePlayer(Player player,String destinationName,MissionManager missions)
     {
         Room currentRoom = player.getCurrentRoom();
@@ -327,7 +411,21 @@ public class GameManager
 
     private static String validateName(String name)
     {
-        if(name.length() > 10){return "name shouldn't be longer than 10 letters";}
+        if (name == null || name.trim().isEmpty())
+        {
+            return "name cannot be empty";
+        }
+
+        if (name.length() > 10)
+        {
+            return "name cannot be longer than 10 characters";
+        }
+
+        if (name.contains("|"))
+        {
+            return "name cannot contain |";
+        }
+
         return "";
     }
     private static void printCommands()
@@ -337,6 +435,8 @@ public class GameManager
         System.out.println("  search <area number>");
         System.out.println("  inventory");
         System.out.println("  look");
+        System.out.println("  mission");
+        System.out.println("  leaderboard");
         System.out.println("  help");
         System.out.println("  quit");
     }
