@@ -11,21 +11,31 @@ public class MissionManager
 
     void check_mission_progress(Player player)
     {
-        Inventory inv = player.getInventory();
-        if(ActiveMission.value.getType().equals("REACH"))
+        if (ActiveMission == null)
         {
-            if(player.getCurrentRoom().getName() == ActiveMission.value.getTarget())
-            {
-                next_mission();
-            }
+            return;
         }
-        else
+
+        Mission mission = ActiveMission.value;
+        Inventory inventory = player.getInventory();
+
+        boolean completed = false;
+
+        if (mission.getType().equals(Mission.REACH))
         {
-            if(inv.contains(ActiveMission.value.getTarget()))
-            {
-                inv.remove(ActiveMission.value.getTarget());
-                next_mission();
-            }
+            completed = player.getCurrentRoom()
+                    .getName()
+                    .equals(mission.getTarget());
+        }
+        else if (mission.getType().equals(Mission.COLLECT))
+        {
+            completed = inventory.contains(mission.getTarget());
+        }
+
+        if (completed)
+        {
+            mission.complete();
+            next_mission();
         }
     }
 
