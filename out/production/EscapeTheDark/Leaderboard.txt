@@ -1,2 +1,2 @@
 | Rank | PlayerName | Sanity lost | Sanity left |
-|  1   |     Gregor      |   25   |      5      |
+| 1 | Test | 2 | 23 |

@@ -25,6 +25,8 @@ public class Castle
     {
         return roomCount;
     }
+
+
 }
 
 class Room
@@ -73,6 +75,31 @@ class Room
             }
 
             current = current.next;
+        }
+
+        return null;
+    }
+    public Connection getConnection(int index)
+    {
+        if (index < 0)
+        {
+            return null;
+        }
+
+        Node<Connection> current =
+                connections.getHead();
+
+        int currentIndex = 0;
+
+        while (current != null)
+        {
+            if (currentIndex == index)
+            {
+                return current.value;
+            }
+
+            current = current.next;
+            currentIndex++;
         }
 
         return null;

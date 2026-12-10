@@ -359,14 +359,10 @@ public class GameManager
         {
             SearchArea area = room.getSearchArea(i);
 
-            String status = area.containsItem()
-                    ? "Contains something"
-                    : "Empty";
 
             System.out.println(
                     "- Area " + i
                             + ": " + area.getName()
-                            + " [" + status + "]"
             );
         }
     }
